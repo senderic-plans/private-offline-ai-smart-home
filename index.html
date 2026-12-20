@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private Offline AI Smart Home and Security System</title>
+<meta name="description" content="A local-first AI smart home and security concept for home automation implementers: private voice control, local camera intelligence, and automation that keeps working without cloud AI.">
+<style>
+  :root{
+    --bg:#FAF7F2; --ink:#2C2118; --muted:#6B5D52; --accent:#BC5837;
+    --accent-dark:#96452A; --card:#FFFFFF; --soft:#F3EAE1; --line:#E3D5C8;
+    --good:#3F6B4F;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-sans-system,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px;line-height:1.65}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px 72px}
+  header{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+  .kicker{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin:0 0 14px}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.18;font-weight:600}
+  h1{font-size:clamp(34px,6vw,54px);margin:0 0 18px}
+  h2{font-size:clamp(26px,4vw,34px);margin:52px 0 14px}
+  h3{font-size:21px;margin:28px 0 8px}
+  p{margin:0 0 16px}
+  .lede{font-size:20px;color:var(--muted);max-width:760px}
+  .callout{background:var(--soft);border-left:4px solid var(--accent);border-radius:10px;padding:18px 20px;margin:26px 0}
+  .callout p:last-child{margin-bottom:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{margin-top:0}
+  .card p:last-child,.card ul:last-child{margin-bottom:0}
+  ul,ol{margin:0 0 16px;padding-left:22px}
+  li{margin:6px 0}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;margin:18px 0 8px;font-size:15.5px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--soft)}
+  tr:last-child td{border-bottom:0}
+  .note{color:var(--muted);font-size:14.5px}
+  .diagram{background:#2C2118;color:#FAF7F2;border-radius:14px;padding:22px;overflow-x:auto;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.5;white-space:pre}
+  .tag{display:inline-block;background:var(--soft);color:var(--accent-dark);border-radius:999px;
+    padding:2px 11px;font-size:13px;font-weight:700;margin:0 6px 8px 0}
+  .price{font-family:Georgia,serif;font-size:24px;color:var(--accent-dark);margin:4px 0 8px}
+  footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
+  a{color:var(--accent-dark)}
+  @media (max-width:560px){body{font-size:16px}header{padding-top:42px}.diagram{font-size:11.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kicker">Concept for home automation implementers</p>
+  <h1>Private Offline AI Smart Home &amp; Security System</h1>
+  <p class="lede">A local-first smart home with its own AI: private voice control, local camera intelligence, and whole-house automation that keeps working without cloud AI services or mandatory subscriptions.</p>
+  <div>
+    <span class="tag">Local-first</span><span class="tag">Internet-optional</span>
+    <span class="tag">No cloud AI subscription</span><span class="tag">Installer-supported</span>
+  </div>
+</header>
+
+<section>
+  <h2>The opportunity</h2>
+  <p>Mainstream smart homes ask clients to trade privacy and reliability for convenience. Cameras stream to a vendor cloud, voice assistants listen from someone else's data center, and automations stop working when the internet or a subscription lapses.</p>
+  <p>For a home automation implementer who has not offered at-home AI yet, this is a differentiator: a packaged, installer-supported system where the intelligence lives in the house. The pitch is not a list of model names. The pitch is the outcome: <strong>your home understands you, watches over itself, and answers to you, not to a cloud provider.</strong></p>
+  <div class="callout">
+    <p><strong>Positioning note:</strong> sell privacy, reliability, and ownership. Lead with what the client gets, not with DeepSeek, Whisper, or GPU model numbers. The specific local model is an implementation detail that can improve over time without changing the product.</p>
+  </div>
+</section>
+
+<section>
+  <h2>What the client gets</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Private voice control</h3>
+      <p>Room-by-room voice control processed in the home. Everyday commands run as fast, deterministic automations, with a local AI model as a fallback for fuzzy, conversational requests.</p>
+      <ul>
+        <li>"Turn off all downstairs lights."</li>
+        <li>"Is the garage door closed?"</li>
+        <li>"Arm the house when everyone leaves."</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Local security intelligence</h3>
+      <p>Cameras record to storage in the home, with person and vehicle detection done locally. No footage needs to leave the house for the system to notice something.</p>
+      <ul>
+        <li>"Show me the front entrance camera."</li>
+        <li>"Turn on the outside lights when motion is detected."</li>
+        <li>"Summarize last night's security events."</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Automation that survives outages</h3>
+      <p>Lighting, sensors, locks, and security recording continue during an internet outage. Essential automations do not depend on the AI server being awake, or even on it existing.</p>
+    </div>
+    <div class="card">
+      <h3>Local document intelligence</h3>
+      <p>An optional later phase: search and summarize the client's own documents and manuals locally, building a private household knowledge base. This belongs behind its own permission boundary, separate from locks and cameras.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>System architecture</h2>
+  <div class="diagram">PHONES / COMPUTERS / TABLETS
+              |
+        PRIVATE LAN
+              |
+       LOCAL AI SERVER
+              |
+   ------------------------
+   |          |           |
+ Local LLM  Whisper    Voice
+ Reasoning  Speech     Pipeline
+   |          |           |
+   ------------------------
+              |
+        HOME ASSISTANT
+              |
+   ------------------------
+   |          |           |
+ LIGHTS    SECURITY    SENSORS
+   |          |           |
+ Zigbee    Cameras    Doors/Motion
+   |          |           |
+   ------------------------
+              |
+        LOCAL STORAGE
+         NAS / DATABASE</div>
+
+  <h3>Separation of duties is the design</h3>
+  <ul>
+    <li>The local AI model interprets requests and summarizes events. It does not directly enforce security.</li>
+    <li>Home Assistant executes an allowlisted set of authorized automations.</li>
+    <li>Cameras keep recording if the AI server goes offline.</li>
+    <li>Door unlocking and alarm disarming require explicit authorization. Voice alone is not authentication.</li>
+    <li>Manual switches and physical overrides keep working. A guest or family member should never need training to turn on a light.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>A packaged offer, not a parts menu</h2>
+  <p>The system only becomes a business when it is repeatable: one standard configuration per tier, one coordinator, one switch family, one camera family, one lock family. Every bespoke install becomes a support liability.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>1. Foundation</h3>
+      <p>Home Assistant controller, Zigbee coordinator, smart switches and dimmers, door and window sensors, motion sensors, and smart locks. Lighting schedules, scenes, and presence-based automation.</p>
+    </div>
+    <div class="card">
+      <h3>2. Private Voice</h3>
+      <p>Voice satellites in the rooms that matter, local wake word, Whisper speech-to-text, and local text-to-speech. Deterministic commands first, local AI for conversational requests.</p>
+    </div>
+    <div class="card">
+      <h3>3. Private Security</h3>
+      <p>PoE cameras, Frigate for local object detection, NAS recording with a defined retention period, and security event summaries. Detection can run on a Coral TPU or integrated GPU; it does not need the AI workstation.</p>
+    </div>
+    <div class="card">
+      <h3>4. Local AI</h3>
+      <p>A preconfigured AI appliance running a local model through Ollama, with Open WebUI as the household chat interface. Sized for the job and swappable as a unit if it fails, rather than a custom gaming workstation in every home.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Hardware foundation</h2>
+  <table>
+    <tr><th>Component</th><th>Role</th><th>Planning estimate</th></tr>
+    <tr><td>Home Assistant controller (Green or dedicated mini PC)</td><td>Automation core</td><td>$100 to $150</td></tr>
+    <tr><td>SONOFF Zigbee 3.0 USB Dongle Plus</td><td>Zigbee coordinator</td><td>$20 to $50</td></tr>
+    <tr><td>Local AI appliance</td><td>Local model, Whisper, voice pipeline</td><td>Varies by model size</td></tr>
+    <tr><td>Four 4K PoE cameras</td><td>Local security monitoring</td><td>$400 to $560</td></tr>
+    <tr><td>Four-bay NAS plus drives</td><td>Video and data storage</td><td>$700 to $1,050</td></tr>
+    <tr><td>PoE network switch</td><td>Camera power and networking</td><td>$100 to $200</td></tr>
+    <tr><td>Motion and door/window sensors</td><td>Presence and entry monitoring</td><td>$120 to $220</td></tr>
+    <tr><td>Smart switches and dimmers</td><td>Lighting control</td><td>$160 to $280</td></tr>
+    <tr><td>Smart locks</td><td>Access control</td><td>$250 to $450</td></tr>
+    <tr><td>Cat6 cabling</td><td>Wired backbone</td><td>$100 to $200</td></tr>
+    <tr><td>UPS battery backup</td><td>Graceful ride-through for core gear</td><td>$150 to $300</td></tr>
+  </table>
+  <p class="note">Preliminary planning estimates only, hardware only. Installed pricing is separate: design, labor, programming, training, warranty, and an optional care plan.</p>
+
+  <h3>Sizing the AI honestly</h3>
+  <p>Smart-home control itself needs very little compute. A high-end GPU such as an RTX 5090 32GB (about $3,300 on its own) is an advanced option for larger local models and document work, not a requirement for turning off lights. Most homes are better served by a quiet, low-power appliance running a smaller, fast instruct model, with the savings spent on voice satellites, networking, and installation quality. Power draw, heat, and fan noise are part of the design, not afterthoughts.</p>
+</section>
+
+<section>
+  <h2>Software stack</h2>
+  <table>
+    <tr><th>Software</th><th>Function</th><th>Cost</th></tr>
+    <tr><td>Ubuntu Server</td><td>Operating system</td><td>Free</td></tr>
+    <tr><td>Ollama</td><td>Local model hosting</td><td>Free</td></tr>
+    <tr><td>Local LLM (for example a DeepSeek-family or comparable instruct model)</td><td>Reasoning, summaries, conversational fallback</td><td>Free model weights, license dependent</td></tr>
+    <tr><td>Faster-Whisper</td><td>Speech-to-text</td><td>Free</td></tr>
+    <tr><td>Local wake word and text-to-speech</td><td>Voice pipeline</td><td>Free</td></tr>
+    <tr><td>Home Assistant</td><td>Home automation</td><td>Free</td></tr>
+    <tr><td>Frigate</td><td>Local camera intelligence</td><td>Free</td></tr>
+    <tr><td>Open WebUI</td><td>Local AI chat interface</td><td>Free</td></tr>
+    <tr><td>PostgreSQL</td><td>Database, where needed</td><td>Free</td></tr>
+  </table>
+  <p>Workflow tools such as n8n and vector stores such as ChromaDB are optional later additions, not version-one requirements. Every added service is another thing to patch, back up, and support in a client's home. All software and models are downloaded and installed before the system is treated as offline-capable.</p>
+</section>
+
+<section>
+  <h2>Budget framing</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Smart home and security foundation</h3>
+      <p class="price">$1,500 to $2,500</p>
+      <p>Hardware planning range for automation and local security without the AI tier.</p>
+    </div>
+    <div class="card">
+      <h3>Full local AI smart home</h3>
+      <p class="price">$3,000 to $5,000</p>
+      <p>Hardware planning range including a sensibly sized local AI appliance and voice.</p>
+    </div>
+    <div class="card">
+      <h3>Advanced AI infrastructure</h3>
+      <p class="price">$5,000 to $8,000+</p>
+      <p>Larger GPU, more cameras, more storage, more voice rooms.</p>
+    </div>
+  </div>
+  <p>These are hardware planning ranges, not installed quotes. Final cost depends on camera count, lighting circuits, storage retention, GPU selection, wiring conditions, and installation requirements. The sustainable business model pairs the install with an optional care plan: no cloud AI subscription for the client, but paid updates, monitoring, backups, and support from the implementer.</p>
+</section>
+
+<section>
+  <h2>Network and security requirements</h2>
+  <ul>
+    <li>Private LAN with static addresses for critical infrastructure and local DNS.</li>
+    <li>Separate network segments for cameras, smart devices, and AI infrastructure where practical.</li>
+    <li>No mandatory cloud accounts for everyday operation.</li>
+    <li>Local model storage, local camera recording, local database and file storage.</li>
+    <li>Firewall rules preventing unnecessary outbound connections.</li>
+    <li>Remote access only through a client-consented, revocable path such as a VPN, with the understanding that a purely offline system cannot send alerts to an owner who is away.</li>
+    <li>Deliberate update windows with backups first. A permanently offline system becomes an unpatched system.</li>
+    <li>Automated configuration backups and a tested restore procedure.</li>
+  </ul>
+  <div class="callout">
+    <p><strong>Honest boundaries:</strong> this is a private automation and recording system, not a monitored alarm or life-safety system. "Local-first and internet-optional" is the accurate promise. Everyday AI, automation, monitoring, and storage work without an internet connection, and the client is told plainly which features, such as away-from-home alerts, need a network path.</p>
+  </div>
+</section>
+
+<section>
+  <h2>How an implementer should start</h2>
+  <ol>
+    <li><strong>Build it at home or in the showroom first.</strong> Live with it for a month before selling it.</li>
+    <li><strong>Measure the unglamorous things:</strong> voice latency, false wake words, misunderstood commands, reboots, and whether a nontechnical family member can use it without training.</li>
+    <li><strong>Standardize one configuration</strong> and a golden system image, so installs and recovery are repeatable.</li>
+    <li><strong>Sell one pilot install</strong> to a friendly client in exchange for feedback and a case study.</li>
+    <li><strong>Price the support, not just the hardware,</strong> through an optional care plan covering updates, backups, and monitoring.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Next phase: site survey and final design</h2>
+  <p>Before purchasing equipment for a specific home, establish:</p>
+  <ul>
+    <li>House square footage and number of floors</li>
+    <li>Number of cameras and required recording retention</li>
+    <li>Number of lighting circuits and switch conditions</li>
+    <li>Number of doors and windows</li>
+    <li>Number of motion sensors</li>
+    <li>Voice-control station locations</li>
+    <li>AI appliance and model-size requirements</li>
+    <li>NAS storage requirements</li>
+    <li>Network topology, wiring paths, and power protection</li>
+  </ul>
+  <p>The next deliverable for a real project is a complete bill of materials with exact hardware models, supplier pricing, installation requirements, and a step-by-step deployment plan.</p>
+</section>
+
+<footer>
+  <p>Private Offline AI Smart Home and Security System, a concept page for home automation implementers. Preliminary planning estimates, not a quote. Primary requirement: everyday AI, home automation, security monitoring, and local data storage work without an internet connection, with no mandatory cloud AI subscriptions.</p>
+</footer>
+</div>
+</body>
+</html>
