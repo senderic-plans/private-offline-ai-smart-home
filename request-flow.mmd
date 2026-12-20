@@ -1,0 +1,34 @@
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#FFFFFF"
+    primaryBorderColor: "#BC5837"
+    primaryTextColor: "#2C2118"
+    lineColor: "#96452A"
+    secondaryColor: "#F3EAE1"
+    tertiaryColor: "#FAF7F2"
+    fontFamily: "ui-sans-system, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
+---
+flowchart TB
+    request["Voice or app request"]
+    intent{"Deterministic<br/>command?"}
+    llm["Local LLM<br/>interpret and propose"]
+    allow{"Allowlisted<br/>action?"}
+    confirm["Ask for confirmation<br/>or refuse"]
+    ha["Home Assistant<br/>executes the automation"]
+    devices["Lights, scenes,<br/>sensors, cameras"]
+    sensitive["Unlock or disarm"]
+    auth["Explicit authorization<br/>required"]
+    cameras["Cameras keep recording<br/>independent of the AI server"]
+
+    request --> intent
+    intent -->|Yes| ha
+    intent -->|No| llm
+    llm --> allow
+    allow -->|Yes| ha
+    allow -->|No| confirm
+    ha --> devices
+    sensitive --> auth
+    auth --> ha
+    cameras -.-> devices
