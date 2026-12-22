@@ -228,6 +228,45 @@
 </section>
 
 <section>
+  <h2>Continuous security review: the house pentests itself</h2>
+  <p>A one-time install goes stale. Devices appear, firmware ages, a guest plugs something in, a staff credential outlives a job, a camera stops recording, a new prompt-injection trick starts circulating. So the local AI runs a continuous security review loop, with deterministic sensors doing the detecting and the model doing the explaining, prioritizing, and drafting fixes. The model never grades its own homework alone, and it never attacks anything outside the client's own property.</p>
+
+  <h3>Always watching</h3>
+  <ul>
+    <li><strong>Network intrusion detection.</strong> Zeek records structured connection, DNS, and TLS metadata. Suricata matches known-bad patterns. Wazuh watches hosts for file changes, failed logins, and known vulnerabilities. A new device, a camera suddenly talking to the internet, a lock controller scanning the LAN, or traffic to a known-bad destination becomes an alert with evidence attached.</li>
+    <li><strong>Physical intruder detection.</strong> Camera person and vehicle detection, door and window contacts, gate and lock events, presence sensors, and alarm state are correlated on one timeline. A person at the side gate at 2 AM with no matching credential, followed by a contact opening, is one incident, not five notifications. Clips and logs stay local.</li>
+    <li><strong>Identity and access review.</strong> Dormant credentials, staff access outside schedule, impossible travel between properties, repeated failed attempts, and vendor access that never got revoked are flagged for the owner or estate manager.</li>
+    <li><strong>Configuration drift.</strong> Firewall rules, VLAN assignments, DNS rewrites, tunnel routes, exposed entities, model tools, and automation changes are compared against the signed baseline. Drift is either an approved change with a record or a finding.</li>
+    <li><strong>Deception.</strong> Canary credentials, a honeypot device that no legitimate system should ever touch, and decoy services on the IoT network turn quiet probing into a loud, unambiguous alert.</li>
+  </ul>
+
+  <h3>Scheduled active testing, with rules of engagement</h3>
+  <ul>
+    <li><strong>Weekly:</strong> asset inventory diff, open-port and service scan of the client's own segments, TLS and certificate expiry check, external surface check of the client's own domain and tunnel hostnames, backup restore spot-check.</li>
+    <li><strong>Monthly:</strong> vulnerability scan against the component inventory, firmware and model version review, access recertification list, prompt-injection regression suite by voice, document, device name, and camera label, guest and staff scope tests.</li>
+    <li><strong>Quarterly, or after major change:</strong> scoped penetration test in a maintenance window. Rate-limited, non-destructive, no denial-of-service, no testing of neighbors, ISPs, or third-party services, with stop conditions and a human approving any exploit validation. Findings become tickets with severity, evidence, and a drafted fix.</li>
+    <li><strong>After every update:</strong> canary deployment, health checks, security regression tests, then rollout. A failed test rolls back automatically and files the report.</li>
+  </ul>
+  <p>The output is a short security digest the client can actually read: what was tested, what changed, what is exposed, what the system fixed itself, and what needs a human decision. For estates, the same loop runs per property and rolls up to one portfolio view. This is continuous assurance, not a claim that a language model replaces a professional penetration tester. High-end clients still get an independent human test on a schedule; the local system makes sure nothing drifts quietly between those tests.</p>
+
+  <h3>Which open-weight model</h3>
+  <p>December 2026 recommendation, by brain tier. The pattern matters more than the name: a fast mixture-of-experts model resident for voice and tools, a stronger reviewer model for scheduled security and help-desk analysis, and deterministic control underneath both. Models are pinned by version and hash, tested against the house command and injection suites, and swapped only through the update rings.</p>
+  <table>
+    <tr><th>Brain</th><th>Resident model</th><th>Reviewer and fallback</th><th>Why</th></tr>
+    <tr><td>Mac mini M6, 32 GB</td><td>Qwen3-30B-A3B-Instruct, 4-bit</td><td>gpt-oss-20b as second opinion and fallback</td><td>About 17 GB at 4-bit, roughly 3B active parameters per token, Apache 2.0, tool calling, long context. Fast enough for voice with Whisper and Piper resident, proven in Ollama, llama.cpp, and MLX.</td></tr>
+    <tr><td>Mac mini M5 Pro, 64 GB, reference home</td><td>Qwen4-35B-A3B, 4-bit</td><td>Qwen3.8-27B dense for deep review; gpt-oss-20b fallback</td><td>Current top local open-weight class, Apache 2.0, about 3B active per token, 1M-token context claim used sparingly, vision input for camera-event summaries. The dense reviewer runs scheduled analysis where latency does not matter.</td></tr>
+    <tr><td>Mac Studio, 128 GB, estate tier</td><td>Qwen4-35B-A3B resident for voice</td><td>gpt-oss-120b or Qwen3.5-122B class model for security review</td><td>120B-class open weights fit in 128 GB unified memory at 4-bit and reason well over logs and configurations. They are reviewers and planners, not the voice path.</td></tr>
+  </table>
+  <ul>
+    <li><strong>License matters.</strong> Apache 2.0 models, Qwen, Gemma 4, and gpt-oss among them, allow commercial installation without per-home royalties or usage caps. That is a business requirement, not a preference.</li>
+    <li><strong>Context is curated, not maximal.</strong> A tight house profile, exposed-entity list, and retrieved log slices beat stuffing a giant context window. Long context is for security review over weeks of logs, with retrieval and redaction, not for everyday voice.</li>
+    <li><strong>Two models check each other.</strong> The reviewer model audits the resident model's tool calls, refused requests, and anomaly explanations. Disagreement becomes a finding for a human, which is a practical guard against both error and manipulation.</li>
+    <li><strong>Speech and vision stay specialized.</strong> Whisper for transcription, Piper for speech, Frigate models for camera detection. The language model orchestrates and explains; it does not replace dedicated sensors.</li>
+    <li><strong>Model choice is re-verified at install.</strong> Open-weight leadership changes monthly. The approved list names the tested model, quant, runtime, and hash for that home, and any upgrade passes the same command, latency, and injection suites before it touches a client.</li>
+  </ul>
+</section>
+
+<section>
   <h2>HVAC design</h2>
   <ul>
     <li><strong>Thermostats:</strong> local-protocol models with no vendor cloud and no account, one per zone, each keeping its own schedule if the hub is down. Buy the local SKU deliberately; similarly named Wi-Fi models are often the cloud version.</li>
