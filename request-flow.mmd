@@ -11,18 +11,27 @@ config:
     fontFamily: "ui-sans-system, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
 ---
 flowchart TB
-    request["Voice or app request"]
+    request["Request: voice, app, or remote command"]
+    where{"At home or away?"}
+    lan["DNS rewrite<br/>straight across the LAN"]
+    cf["Cloudflare Access<br/>identity and MFA"]
+    gateway["Command gateway<br/>allowlist, schema, audit log"]
     intent{"Deterministic<br/>command?"}
     llm["Local LLM<br/>interpret and propose"]
     allow{"Allowlisted<br/>action?"}
     confirm["Ask for confirmation<br/>or refuse"]
     ha["Home Assistant<br/>executes the automation"]
-    devices["Lights, scenes,<br/>sensors, cameras"]
-    sensitive["Unlock or disarm"]
-    auth["Explicit authorization<br/>required"]
-    cameras["Cameras keep recording<br/>independent of the AI server"]
+    devices["Lights, HVAC, scenes,<br/>sensors, garage"]
+    sensitive["Unlock, garage open,<br/>alarm, water override"]
+    auth["Step-up authorization<br/>plus household notification"]
+    cameras["Cameras keep recording<br/>independent of AI and internet"]
 
-    request --> intent
+    request --> where
+    where -->|At home| lan
+    where -->|Away| cf
+    lan --> gateway
+    cf --> gateway
+    gateway --> intent
     intent -->|Yes| ha
     intent -->|No| llm
     llm --> allow
