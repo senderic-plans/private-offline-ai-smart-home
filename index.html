@@ -248,6 +248,43 @@
 </section>
 
 <section>
+  <h2>Sample compatible products</h2>
+  <p>Open architecture does not mean every part is open source. It means every layer talks over a local, documented interface, no core function needs a vendor cloud account, configuration can be exported, and any single product can be replaced without redesigning the house. A product earns a place on the approved list by passing five tests:</p>
+  <ol>
+    <li><strong>Local control path.</strong> Zigbee, Thread and Matter, Z-Wave, ESPHome, RTSP and ONVIF, or a documented local API. The vendor app is optional, never required.</li>
+    <li><strong>Works with the WAN unplugged,</strong> including after a reboot, not just while a cloud session is cached.</li>
+    <li><strong>Manual fallback.</strong> Wall switch, key, code, thermostat dial, or garage wall control still works with the hub off.</li>
+    <li><strong>Replaceable.</strong> A second vendor or a standard protocol can take its place. Proprietary islands are allowed only where the local integration is proven and the exit cost is known, and they are labelled as such below.</li>
+    <li><strong>Supportable.</strong> Exact model and firmware pinned per install, spares available, battery and update behavior known.</li>
+  </ol>
+
+  <div class="callout">
+    <p><strong>Thermostat example: Honeywell T6 Pro Z-Wave, model TH6320ZW2007, about $130.</strong> It speaks Z-Wave to the hub and nothing else: no Wi-Fi, no vendor account, no cloud. Home Assistant controls it locally through Z-Wave JS, and its own wall schedule keeps the house heated and cooled if the hub is down. The trap is the near-identically named Wi-Fi model, which is the cloud version. Buy the Z-Wave SKU deliberately, confirm C-wire or battery behavior at commissioning, and the HVAC layer stays fully local. Mini-split heads are the variant case: a local ESPHome control module per head instead of a wall thermostat.</p>
+  </div>
+
+  <table>
+    <tr><th>Job</th><th>Sample product</th><th>Local interface</th><th>Planning price</th><th>Watch-out</th></tr>
+    <tr><td>AI brain</td><td>Mac mini M5 Pro, 64 GB, or M6, 32 GB</td><td>Local model API on the LAN, Ollama or MLX</td><td>$2,699 or $1,499</td><td>Proprietary hardware, open interface. The brain is a swappable endpoint; a Linux Strix Halo box can take the same role.</td></tr>
+    <tr><td>Automation hub and radios</td><td>Home Assistant Green, Connect ZBT-2 x2, Connect ZWA-2</td><td>Zigbee, Thread, Z-Wave, local integrations</td><td>About $365 total</td><td>One radio per protocol. A single stick cannot run Zigbee and Thread at once.</td></tr>
+    <tr><td>Voice rooms</td><td>Home Assistant Voice Preview Edition</td><td>ESPHome, local wake word, Whisper, Piper</td><td>About $69 each</td><td>Desk satellite, not a music speaker. Physical microphone mute is a feature; show the client.</td></tr>
+    <tr><td>Thermostat</td><td>Honeywell T6 Pro Z-Wave, TH6320ZW2007</td><td>Z-Wave JS, no cloud at all</td><td>About $130 per zone</td><td>Do not buy the Wi-Fi namesake. Confirm staging, aux heat, and C-wire with the HVAC tech.</td></tr>
+    <tr><td>Lighting</td><td>Lutron Caseta Diva dimmers and Smart Bridge Pro, L-BDGPRO2-WH</td><td>Clear Connect radio, local bridge integration</td><td>About $63 to $70 per dimmer, $180 bridge</td><td>Proprietary radio island with proven local control and a 75-device cap. The fully open-radio alternative is Z-Wave dimmers, for example Inovelli or Zooz, at similar prices with more mesh management.</td></tr>
+    <tr><td>Presence</td><td>Aqara Presence Multi-Sensor FP300</td><td>Matter over Thread, or Zigbee</td><td>About $50</td><td>One radio mode at a time. Battery mmWave for rooms where people sit still.</td></tr>
+    <tr><td>Door and window contacts</td><td>Aqara Door and Window Sensor P2</td><td>Matter over Thread</td><td>About $30</td><td>Cheaper Zigbee contacts exist. Standardize on one family either way.</td></tr>
+    <tr><td>Temperature and humidity</td><td>Aqara Temperature and Humidity Sensor T1, or the FP300 built-in sensors</td><td>Zigbee or Thread</td><td>About $17 to $25</td><td>Room sensing weights HVAC comfort; placement matters more than precision claims.</td></tr>
+    <tr><td>Leak detection</td><td>Aqara Water Leak Sensor T1 plus a motorized shutoff valve</td><td>Zigbee, local automation closes the valve</td><td>About $25 per sensor, $350 valve</td><td>Plumber installs the valve. Test the shutoff with the client watching.</td></tr>
+    <tr><td>Locks</td><td>Yale Assure Lock 2, factory Z-Wave version, or Schlage Connect BE469ZP</td><td>Z-Wave with S2 security, codes managed locally</td><td>About $210 to $250</td><td>Buy by radio, not by brand. The Wi-Fi versions of the same locks are cloud products. Key and code always work.</td></tr>
+    <tr><td>Garage door</td><td>ratgdo32 disco</td><td>ESPHome, wired to the opener, vehicle presence</td><td>About $94</td><td>Check opener compatibility first. Replaces the cloud garage app entirely.</td></tr>
+    <tr><td>Cameras</td><td>Reolink RLC-810A PoE, turret variant RLC-820A</td><td>RTSP main and sub streams, ONVIF, Frigate</td><td>About $100 each</td><td>Enable RTSP and ONVIF in camera settings; newer firmware can ship with them off. Battery camera lines without RTSP do not qualify.</td></tr>
+    <tr><td>Video doorbell</td><td>Reolink PoE Video Doorbell</td><td>RTSP to Frigate and Home Assistant</td><td>About $180 allowance</td><td>Records locally. No subscription, no cloud clips.</td></tr>
+    <tr><td>Shades, option</td><td>Lutron Serena or Triathlon, or Matter shade motors</td><td>Bridge local integration, or Matter over Thread</td><td>About $350 per window installed allowance</td><td>Measure twice. Shade fit is a carpentry problem wearing a gadget costume.</td></tr>
+    <tr><td>Network</td><td>UniFi gateway, PoE switch, and access points, or Omada equivalents</td><td>Local controller, VLANs, DHCP, firewall rules</td><td>About $1,290 in the reference BOM</td><td>The network is part of the product. Consumer router combos cannot do the segmentation this design needs.</td></tr>
+    <tr><td>Storage</td><td>Four-bay NAS, Synology, QNAP, or TrueNAS, with standard drives</td><td>SMB and NFS on the LAN, local backup targets</td><td>About $1,200 with drives</td><td>Retention target first, drive size second. Recordings never depend on a vendor cloud.</td></tr>
+  </table>
+  <p class="note">Sample products and December 2026 planning prices, not endorsements and not a quote. Models, firmware, and prices change; the approved list is re-verified at order time, and any substitution has to pass the same five tests, starting with the WAN-unplugged test.</p>
+</section>
+
+<section>
   <h2>Software stack</h2>
   <table>
     <tr><th>Software</th><th>Function</th></tr>
