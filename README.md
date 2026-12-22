@@ -1,10 +1,16 @@
-# Private Offline AI Smart Home and Security System
+# Private Offline AI Smart Home
 
-Concept page for home automation implementers who have not offered at-home AI yet: a local-first smart home with private voice control, local camera intelligence, and automation that keeps working without cloud AI services or mandatory subscriptions.
+Concept page for home automation implementers who have not offered at-home AI yet: a whole-home, local-first replacement covering lighting, HVAC control, private voice in multiple rooms, sensors, access, and local camera intelligence, run by an open-weight model in the house.
 
-Page: https://senderic-plans.github.io/private-offline-ai-smart-home/
+Remote commands arrive through protected Cloudflare Tunnel and Access routes into a command gateway that accepts only allowlisted intents. Local DNS rewrites send the same hostnames straight to a LAN reverse proxy, so commands at home flow only over the LAN and daily operation needs no internet connection and no cloud AI subscription.
 
-Served by GitHub Pages from `main` (root). Diagrams are Mermaid: sources are `architecture.mmd` and `request-flow.mmd`, pre-rendered to `architecture.svg` and `request-flow.svg` for the page so it needs no external scripts.
+Reference home: about 3,000 square feet, 2 HVAC zones, 36 lighting loads, 8 voice rooms, 6 cameras. Hardware about $15,930, installed planning range $28,000 to $38,000, care plan $129 to $199 per month.
+
+Page: https://ericsender.com/private-offline-ai-smart-home/
+
+Mirror: https://senderic-plans.github.io/private-offline-ai-smart-home/
+
+Served by GitHub Pages from `main` (root), proxied so the address bar stays on ericsender.com. Diagram sources are `architecture.mmd` and `request-flow.mmd`, rendered to `architecture.svg` and `request-flow.svg` for the page so it needs no external scripts.
 
 ```mermaid
 ---
@@ -22,27 +28,37 @@ config:
     fontFamily: "ui-sans-system, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
 ---
 flowchart TB
-    clients["Phones, computers, tablets"]
-    lan["Private LAN"]
-    subgraph ai["Local AI server"]
+    remote["Away from home<br/>phone or browser"]
+    cf["Cloudflare Access + Tunnel<br/>MFA, no inbound ports"]
+    local["At home<br/>voice rooms, phones, tablets"]
+    dns["Local DNS rewrite<br/>same hostname, LAN address"]
+    proxy["LAN reverse proxy<br/>valid TLS certificate"]
+    gateway["Command gateway<br/>allowlisted intents only"]
+    ha["Home Assistant<br/>automation core"]
+    subgraph ai["Local AI brain"]
         direction LR
-        llm["Local LLM<br/>reasoning and summaries"]
+        llm["Local LLM<br/>open-weight model"]
         whisper["Whisper<br/>speech to text"]
-        voice["Voice pipeline<br/>wake word and TTS"]
+        tts["Piper<br/>text to speech"]
     end
-    ha["Home Assistant<br/>allowlisted automations"]
-    subgraph home["Home devices"]
+    subgraph home["Whole home"]
         direction LR
-        lights["Lights<br/>Zigbee switches"]
-        security["Security<br/>PoE cameras and Frigate"]
-        sensors["Sensors and locks<br/>doors, motion, access"]
+        lights["Lighting<br/>36 loads"]
+        hvac["HVAC control<br/>2 zones, room sensing"]
+        access["Locks, garage,<br/>sensors, water shutoff"]
+        security["PoE cameras<br/>Frigate, local recording"]
     end
-    storage[("Local storage<br/>NAS and database")]
+    storage[("NAS<br/>recordings, backups, audit log")]
 
-    clients --> lan
-    lan --> ai
-    ai --> ha
+    remote --> cf
+    cf --> gateway
+    local --> dns
+    dns --> proxy
+    proxy --> gateway
+    proxy --> ha
+    gateway --> ha
+    ha <--> ai
     ha --> home
     security --> storage
-    ha --> storage
+    gateway --> storage
 ```
