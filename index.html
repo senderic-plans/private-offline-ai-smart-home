@@ -208,7 +208,7 @@
   <div class="grid">
     <div class="card">
       <h3>Whole-home standard</h3>
-      <p class="price">$28,000 to $38,000 installed</p>
+      <p class="price">$34,900 installed, reference home</p>
       <p>The reference home: network and rack, lighting, HVAC control, sensors, locks, garage, water shutoff, 8 voice rooms, local AI brain, 6 cameras, protected remote routes. Hardware is about $15,930 of that; the rest is design, installation, programming, training, and warranty.</p>
     </div>
     <div class="card">
@@ -223,7 +223,7 @@
     </div>
     <div class="card">
       <h3>Care plan</h3>
-      <p class="price">$129 to $199 per month</p>
+      <p class="price">$149 per month</p>
       <p>Tested updates, backup and certificate monitoring, battery visits, and priority support through the time-boxed support route. The house works without the care plan. The care plan is a human who tests updates before they reach the house, which is the opposite of a cloud subscription.</p>
     </div>
   </div>
@@ -245,6 +245,50 @@
   <h3>Sizing the AI honestly</h3>
   <p>Two numbers decide what a local model can do: memory capacity decides which model fits, and memory bandwidth decides how fast it answers. A 32 GB appliance runs a capable mixture-of-experts model with headroom for speech recognition and synthesis. A 64 GB appliance adds whole-home concurrency and larger dense models. Beyond that, 128 GB machines exist at several times the price and buy capabilities a house rarely uses. Swap is not graceful degradation: if the model does not fit, speed falls off a cliff, so size with headroom and pin the exact model and software versions per install, with a fixed command test set rerun after every update.</p>
   <p>Context is controlled, not trained in. Rooms, aliases, routines, and preferences live in a versioned house profile the implementer can read, diff, and roll back. Only allowlisted entities are visible to the model at all.</p>
+</section>
+
+<section>
+  <h2>Denver market pricing and profit potential</h2>
+  <p>What could an implementer charge in the Denver metro? The reference system sits between two established markets. Professionally installed consumer smart homes run far cheaper and do far less. Dealer platforms such as Control4, Savant, and Crestron run far more, carry dealer lock-in, and still do not offer a local AI brain.</p>
+  <table>
+    <tr><th>Denver comparison</th><th>Published range</th><th>What it tells us</th></tr>
+    <tr><td>Denver integrator tiers, Apex AV</td><td>Starter $3,500 to $8,000; multi-room foundation $10,000 to $25,000; whole-home integration $30,000 to $75,000; estate $100,000+</td><td>The reference home is a whole-home integration job. Pricing it under $30,000 leaves money on the table and signals a lesser product.</td></tr>
+    <tr><td>Denver Control4 dealer pricing</td><td>Basic whole-home from about $8,000 to $12,000 for 3,000 square feet; full systems with audio, shades, security, and integration $20,000 to $80,000+</td><td>The low figure is a narrower scope. Comparable scope overlaps our price, without local AI or open architecture.</td></tr>
+    <tr><td>Medium-home dealer platforms, 2,500 to 5,000 square feet</td><td>Control4 about $30,000 to $70,000; Savant $40,000 to $100,000; Crestron $60,000 to $150,000</td><td>Room to price as the premium private alternative while undercutting dealer platforms on total cost and lock-in.</td></tr>
+    <tr><td>Typical Denver whole-home job split</td><td>Hardware 45 to 55 percent, design and programming 15 to 20 percent, installation labor 20 to 25 percent</td><td>At $34,900, the $15,930 retail hardware list is 46 percent of price, right in the normal band before trade discounts.</td></tr>
+    <tr><td>Service plans</td><td>Denver integrators commonly $40 to $150 per month; national smart-home plans $59 to $299 per month by tier</td><td>A $149 care plan is credible for a whole-home AI system if it includes tested updates, monitoring, and a real response commitment.</td></tr>
+  </table>
+
+  <h3>Proposed Denver price ladder</h3>
+  <table>
+    <tr><th>Offer</th><th>Proposed price</th><th>Scope</th></tr>
+    <tr><td>Paid design and site survey</td><td>$499, credited toward install</td><td>Device schedule, wiring and HVAC check, fixed quote. Filters out tire-kickers and prevents free-estimate scope creep.</td></tr>
+    <tr><td>Foundation whole home</td><td>From $24,900</td><td>Network, lighting, HVAC control, sensors, locks, smaller AI appliance, fewer voice rooms and cameras. The entry offer for smaller homes.</td></tr>
+    <tr><td>Signature Offline AI Whole Home</td><td><strong>$34,900 list</strong> for the reference home</td><td>Everything in the reference BOM: 36 lighting loads, 2 HVAC zones, 8 voice rooms, 6 cameras, protected remote routes. Launch pricing of $29,900 for the first three homes buys case studies, not a permanent discount.</td></tr>
+    <tr><td>Estate and premium</td><td>$54,900 to $74,900+</td><td>Architectural lighting keypads, shades throughout, whole-home audio, larger AI tier, theater or outdoor integration through partners.</td></tr>
+    <tr><td>Care plan</td><td>$149 per month</td><td>Tested updates, backup and certificate monitoring, remote support, annual tune-up, priority service. The house works without it.</td></tr>
+  </table>
+  <p>Add-on menu pricing keeps change orders clean: motorized shade about $850 per window installed, extra camera $650, extra voice room $399, extra lighting load $225, extra HVAC zone $1,450, whole-home audio zone from $1,800. Denver motorized shades commonly run $400 to $1,200 per window installed, so $850 is mid-market, not a stretch.</p>
+
+  <h3>Profit model, reference home at $34,900</h3>
+  <table>
+    <tr><th>Line</th><th>Assumption</th><th>Amount</th></tr>
+    <tr><td>Price</td><td>Signature list price</td><td>$34,900</td></tr>
+    <tr><td>Hardware at procurement cost</td><td>$15,930 retail list, about 10 percent blended trade and bundle savings</td><td>-$14,300</td></tr>
+    <tr><td>Labor</td><td>80 person-hours repeat install at $55 loaded cost</td><td>-$4,400</td></tr>
+    <tr><td>Subcontractors</td><td>Electrician, HVAC commissioning, plumber allowances</td><td>-$1,500</td></tr>
+    <tr><td>Permits, travel, consumables</td><td>Planning allowance</td><td>-$800</td></tr>
+    <tr><td>Warranty and callback reserve</td><td>3 percent of price</td><td>-$1,047</td></tr>
+    <tr><td><strong>Gross profit per home</strong></td><td>Before rent, insurance, marketing, and owner draw above the loaded labor rate</td><td><strong>About $12,900, a 37 percent gross margin</strong></td></tr>
+  </table>
+  <ul>
+    <li><strong>First installs earn less.</strong> At 110 person-hours and full retail hardware, gross profit is about $9,600 at list price. That is the cost of building the template, and why launch pricing should be limited to the first three homes.</li>
+    <li><strong>Standardization is the margin.</strong> At 65 person-hours with better procurement, gross profit rises to about $14,500 per home. Every repeated configuration, prebuilt rack, and scripted test goes straight to margin.</li>
+    <li><strong>Volume potential for a two-person crew:</strong> 8 homes a year is about $279,000 in revenue and $103,000 in gross profit; 12 homes is about $419,000 and $154,000; 16 homes is about $558,000 and $206,000, before overhead. Capacity is set by sales and support load, not install days alone.</li>
+    <li><strong>Recurring revenue compounds.</strong> Twenty-five care-plan homes at $149 per month is $44,700 a year, with roughly $29,700 of gross profit at a $600 per home annual service cost. That base also smooths slow install months and funds update testing.</li>
+    <li><strong>Price floor discipline:</strong> $29,900 still earns about $8,000 gross on a repeat install, so it works as a launch or friendly-client price. Below that, the job competes with consumer smart-home installers and destroys the premium position.</li>
+  </ul>
+  <p class="note">Market ranges from Denver integrator pricing pages and national platform comparisons, December 2026. Profit figures are a planning model with stated assumptions, not a guarantee. Retrofit wiring conditions, permits, and callback rates are the swing factors, which is why the paid survey and fixed scope come first.</p>
 </section>
 
 <section>
