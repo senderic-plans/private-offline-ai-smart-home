@@ -58,7 +58,7 @@
 <header>
   <p class="kicker">Concept for home automation implementers</p>
   <h1>Private Offline AI Smart Home</h1>
-  <p class="lede">A whole-home replacement with its own AI: lighting, HVAC control, private voice, sensors, access, and local cameras, run by a model that lives in the house. Remote commands arrive through protected Cloudflare routes. Local commands never leave the LAN.</p>
+  <p class="lede">A whole-home replacement with its own AI: lighting, HVAC control, private voice, sensors, access, and local cameras, run by a model that lives in the house. Remote commands arrive through protected Cloudflare routes. Local commands never leave the LAN. AI hack-resistant by design: the model can be fooled, and it still cannot open the house.</p>
   <div>
     <span class="tag">Whole-home</span><span class="tag">Local-first</span>
     <span class="tag">Internet-optional</span><span class="tag">Protected remote access</span>
@@ -188,6 +188,43 @@
     <li>Known pitfalls are handled in the install checklist: phone Private DNS and private relay features that bypass local DNS, IPv6 advertisements handing out the ISP resolver, and certificate expiry during a long outage.</li>
   </ul>
   <p><strong>Acceptance test, in front of the client:</strong> unplug the WAN cable. On home Wi-Fi, the hostname resolves to the LAN address, the interface opens over HTTPS with no warnings, voice works in every voice room, and HVAC, scenes, and camera recording continue. Reconnect, switch the phone to cellular, and the same hostname presents the Cloudflare Access login, with the command recorded in the audit log as remote.</p>
+</section>
+
+<section>
+  <h2>AI hack-resistant by design</h2>
+  <p>Every AI product now gets asked the same question: can someone talk it into opening the house? The honest answer for any system is that no model is immune to manipulation and no connected system is unhackable. So this design does not ask the model to be trustworthy. <strong>It assumes the model can be fooled, and makes sure a fooled model cannot do much.</strong> That is what hack-resistant means here, and it is a stronger claim than a chatbot with a security prompt.</p>
+
+  <div class="callout">
+    <p><strong>The one-sentence version for clients:</strong> the AI can suggest, explain, and operate a short list of approved controls, but identity, permissions, safety limits, and every consequential action are enforced by deterministic code outside the model, and every attempt is logged.</p>
+  </div>
+
+  <h3>How AI attacks on a home actually work</h3>
+  <table>
+    <tr><th>Attack</th><th>Example</th><th>Design answer</th></tr>
+    <tr><td>Prompt injection by voice</td><td>A guest, a child, or audio from a TV tells the assistant to unlock the door or ignore its rules</td><td>Locks, gate, and alarm are not model tools at all, or require step-up authentication from a named person. A voice in a room is treated as low-trust input, never as identity.</td></tr>
+    <tr><td>Indirect prompt injection</td><td>Instructions hidden in a document, calendar note, camera label, device name, or web page the model reads</td><td>Everything the model reads is data, not instructions. External content is labelled, stripped of control language where possible, and cannot widen permissions. The gateway re-validates every proposed action against policy the model cannot edit.</td></tr>
+    <tr><td>Excessive agency</td><td>The model gets a shell, a browser, email, or a general API token and improvises</td><td>No shell tool. No general API token. A short list of narrow, typed tools, each scoped to named rooms and devices, with parameter bounds checked in code.</td></tr>
+    <tr><td>Data exfiltration</td><td>The model is talked into revealing codes, schedules, camera details, or who is home</td><td>Secrets never enter the prompt or the house profile. The model sees only exposed entities, answers are scoped to the asker's role, and there is no outbound channel for it to send data through.</td></tr>
+    <tr><td>Cloud account takeover</td><td>A phished vendor account becomes control of locks, cameras, and thermostats</td><td>Core devices have no vendor cloud account to take over. Remote access is client-owned Cloudflare Access with MFA or passkeys, per-person identities, and instant revocation.</td></tr>
+    <tr><td>Rogue or compromised device</td><td>A cheap IoT gadget on the network scans for the hub, NAS, or cameras</td><td>Segmented networks. IoT cannot reach management, storage, or logs. Cameras have no internet route. New devices are quarantined until approved.</td></tr>
+    <tr><td>Supply chain compromise</td><td>A model file, plugin, or integration update is not what it claims to be</td><td>Pinned versions and hashes, signed configuration, staged canary updates, an inventory of every component, and rollback. Updates are tested before they reach the house.</td></tr>
+    <tr><td>Physical and insider access</td><td>Staff, vendors, or a former household member keep access they should have lost</td><td>Named credentials with schedules and property scope, time-boxed vendor access, one-step revocation, and an audit trail of what each credential did.</td></tr>
+  </table>
+
+  <h3>The eight layers</h3>
+  <ol>
+    <li><strong>Local by default.</strong> Inference, voice, cameras, and control live in the house. There is no cloud AI account whose breach becomes a house breach, and no training pipeline quietly collecting household life.</li>
+    <li><strong>Deterministic commands bypass the model.</strong> Lights, scenes, and schedules run through local intent handling and automations. The model handles conversation and fuzzy requests, not the safety path.</li>
+    <li><strong>Least-privilege tools.</strong> The model proposes typed actions from an allowlist. It cannot invent a tool, widen its own permissions, read secrets, browse the web, send messages, or run code.</li>
+    <li><strong>Policy outside the prompt.</strong> Identity, role, room scope, parameter bounds, rate limits, and approval rules are enforced by the command gateway in ordinary code. Prompt text is never the authorization boundary.</li>
+    <li><strong>Human approval for consequential actions.</strong> Unlock, gate, alarm, water override, access grants, and configuration changes require a named person to approve the exact action. Approval is bound to that action and cannot be replayed.</li>
+    <li><strong>Segmented network, outbound-only remote access.</strong> No inbound ports. Cloudflare Tunnel and Access for commands, Tailscale for administration, VLANs between trusted, IoT, camera, guest, staff, and management traffic.</li>
+    <li><strong>Everything logged, tampering visible.</strong> Correlation IDs from request to device acknowledgement, Cloudflare audit logs, optional local logging server with hash-chained retention, and alerts on failed access, impossible travel, and unrecognized command patterns.</li>
+    <li><strong>Tested like an adversary is coming.</strong> Acceptance includes injection attempts by voice and document, guest and staff scope tests, revoked-user tests, rogue-device quarantine, WAN and tunnel failure, and restore from backup. The care plan repeats the important ones after updates.</li>
+  </ol>
+
+  <h3>What we say, and what we never say</h3>
+  <p>Say: <em>AI hack-resistant by design. Local inference, least-privilege tools, policy enforced outside the model, human approval for consequential actions, and a full audit trail.</em> Never say unhackable, military-grade, or that the AI cannot be fooled. Clients who can afford this system can also afford to check. The design survives that check because the claim is architectural, not theatrical.</p>
 </section>
 
 <section>
