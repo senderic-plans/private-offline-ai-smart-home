@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Private Offline AI Smart Home and Security System</title>
-<meta name="description" content="A local-first AI smart home and security concept for home automation implementers: private voice control, local camera intelligence, and automation that keeps working without cloud AI.">
+<title>Private Offline AI Smart Home: Whole-Home Replacement</title>
+<meta name="description" content="A whole-home, local-first AI smart home for implementers: lighting, HVAC control, private voice in every room that matters, local cameras, protected Cloudflare remote command routes, and DNS rewrites so local commands stay on the LAN.">
 <style>
   :root{
     --bg:#FAF7F2; --ink:#2C2118; --muted:#6B5D52; --accent:#BC5837;
@@ -50,57 +50,83 @@
   footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
   a{color:var(--accent-dark)}
   @media (max-width:560px){body{font-size:16px}header{padding-top:42px}.mermaid-diagram{padding:10px}}
+  code{background:var(--soft);border-radius:6px;padding:1px 6px;font-size:.92em}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <p class="kicker">Concept for home automation implementers</p>
-  <h1>Private Offline AI Smart Home &amp; Security System</h1>
-  <p class="lede">A local-first smart home with its own AI: private voice control, local camera intelligence, and whole-house automation that keeps working without cloud AI services or mandatory subscriptions.</p>
+  <h1>Private Offline AI Smart Home</h1>
+  <p class="lede">A whole-home replacement with its own AI: lighting, HVAC control, private voice, sensors, access, and local cameras, run by a model that lives in the house. Remote commands arrive through protected Cloudflare routes. Local commands never leave the LAN.</p>
   <div>
-    <span class="tag">Local-first</span><span class="tag">Internet-optional</span>
+    <span class="tag">Whole-home</span><span class="tag">Local-first</span>
+    <span class="tag">Internet-optional</span><span class="tag">Protected remote access</span>
     <span class="tag">No cloud AI subscription</span><span class="tag">Installer-supported</span>
   </div>
 </header>
 
 <section>
   <h2>The opportunity</h2>
-  <p>Mainstream smart homes ask clients to trade privacy and reliability for convenience. Cameras stream to a vendor cloud, voice assistants listen from someone else's data center, and automations stop working when the internet or a subscription lapses.</p>
-  <p>For a home automation implementer who has not offered at-home AI yet, this is a differentiator: a packaged, installer-supported system where the intelligence lives in the house. The pitch is not a list of model names. The pitch is the outcome: <strong>your home understands you, watches over itself, and answers to you, not to a cloud provider.</strong></p>
+  <p>Mainstream smart homes ask clients to trade privacy and reliability for convenience. Cameras stream to a vendor cloud, voice assistants listen from someone else's data center, thermostats phone home, and automations stop working when the internet or a subscription lapses.</p>
+  <p>For a home automation implementer who has not offered at-home AI yet, the differentiator is a complete, packaged replacement: one standard system covering the whole house, where the intelligence lives in a rack in the home. The pitch is not a list of model names. The pitch is the outcome: <strong>your home understands you, watches over itself, and answers to you, not to a cloud provider.</strong></p>
   <div class="callout">
-    <p><strong>Positioning note:</strong> sell privacy, reliability, and ownership. Lead with what the client gets, not with DeepSeek, Whisper, or GPU model numbers. The specific local model is an implementation detail that can improve over time without changing the product.</p>
+    <p><strong>Positioning note:</strong> sell privacy, reliability, and ownership. Lead with what the client gets, not with model names or chip numbers. The specific local model is an implementation detail that can improve over time without changing the product.</p>
   </div>
+</section>
+
+<section>
+  <h2>The reference home</h2>
+  <p>Whole-home pricing only means something against a defined house. This concept is sized and priced for one reference home, and real homes are quoted by adjusting counts, not by redesigning the system.</p>
+  <ul>
+    <li>About 3,000 square feet, two stories, 4 bedrooms, 3.5 bathrooms</li>
+    <li>Kitchen, living room, dining room, office, laundry, garage</li>
+    <li>2 HVAC zones, existing equipment retained, controls replaced</li>
+    <li>36 lighting loads, 8 voice rooms, 3 smart locks, 1 garage door</li>
+    <li>6 exterior PoE cameras plus a PoE video doorbell</li>
+    <li>Motorized shades as a priced option, 8 windows</li>
+  </ul>
+  <p>HVAC here means replacing the controls: thermostats, zoning logic, schedules, and room sensing. Replacing the furnace, heat pump, or ductwork is a separate mechanical scope with load calculation and permits, priced per home and never buried in the automation quote.</p>
 </section>
 
 <section>
   <h2>What the client gets</h2>
   <div class="grid">
     <div class="card">
-      <h3>Private voice control</h3>
-      <p>Room-by-room voice control processed in the home. Everyday commands run as fast, deterministic automations, with a local AI model as a fallback for fuzzy, conversational requests.</p>
+      <h3>Private voice, room by room</h3>
+      <p>Voice satellites in the rooms that matter, processed in the home. Everyday commands run as fast, deterministic automations. A local open-weight model, kept resident in memory, handles fuzzy and multi-step requests.</p>
       <ul>
-        <li>"Turn off all downstairs lights."</li>
+        <li>"Turn off all downstairs lights and lock up."</li>
+        <li>"Make the primary bedroom cooler tonight."</li>
         <li>"Is the garage door closed?"</li>
-        <li>"Arm the house when everyone leaves."</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>HVAC that knows the rooms</h3>
+      <p>Local thermostats with no vendor cloud, room temperature and presence sensing, and supervisory logic for schedules, away modes, fan circulation, humidity, and freeze protection.</p>
+      <ul>
+        <li>Comfort weighted toward occupied rooms</li>
+        <li>Window-open pause and condensate leak shutoff</li>
+        <li>Thermostat keeps its own schedule if the hub is down</li>
       </ul>
     </div>
     <div class="card">
       <h3>Local security intelligence</h3>
       <p>Cameras record to storage in the home, with person and vehicle detection done locally. No footage needs to leave the house for the system to notice something.</p>
       <ul>
-        <li>"Show me the front entrance camera."</li>
-        <li>"Turn on the outside lights when motion is detected."</li>
         <li>"Summarize last night's security events."</li>
+        <li>Leak detection with motorized water shutoff</li>
+        <li>Listed smoke and CO alarms stay listed; the system listens and alerts</li>
       </ul>
     </div>
     <div class="card">
-      <h3>Automation that survives outages</h3>
-      <p>Lighting, sensors, locks, and security recording continue during an internet outage. Essential automations do not depend on the AI server being awake, or even on it existing.</p>
-    </div>
-    <div class="card">
-      <h3>Local document intelligence</h3>
-      <p>An optional later phase: search and summarize the client's own documents and manuals locally, building a private household knowledge base. This belongs behind its own permission boundary, separate from locks and cameras.</p>
+      <h3>Remote control without the cloud home</h3>
+      <p>Away from home, commands arrive through protected Cloudflare routes with identity checks and MFA. At home, the same app and the same hostname connect straight across the LAN.</p>
+      <ul>
+        <li>No inbound ports on the router</li>
+        <li>No camera video or voice audio through the cloud</li>
+        <li>Every remote command in a local audit log</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -108,157 +134,178 @@
 <section>
   <h2>System architecture</h2>
   <figure class="mermaid-diagram">
-    <img class="architecture" src="architecture.svg" alt="Mermaid architecture diagram: phones, computers, and tablets connect over a private LAN to a local AI server running a local LLM, Whisper, and a voice pipeline, which feeds Home Assistant, which controls lights, security cameras, sensors, and locks, with local NAS storage.">
+    <img class="architecture" src="architecture.svg" alt="Mermaid architecture diagram: remote phones reach a command gateway through Cloudflare Access and Tunnel, while local voice rooms, phones, and tablets use a DNS rewrite to a LAN reverse proxy. The gateway and Home Assistant control lighting, HVAC, locks, sensors, and cameras, with a local AI brain and NAS storage.">
     <figcaption>System architecture, rendered from Mermaid source in <a href="architecture.mmd">architecture.mmd</a>.</figcaption>
   </figure>
 
   <h3>Separation of duties is the design</h3>
   <ul>
-    <li>The local AI model interprets requests and summarizes events. It does not directly enforce security.</li>
-    <li>Home Assistant executes an allowlisted set of authorized automations.</li>
-    <li>Cameras keep recording if the AI server goes offline.</li>
-    <li>Door unlocking and alarm disarming require explicit authorization. Voice alone is not authentication.</li>
-    <li>Manual switches and physical overrides keep working. A guest or family member should never need training to turn on a light.</li>
+    <li>The local AI model interprets requests and summarizes events. It does not directly enforce security, and it only sees entities the installer explicitly exposes.</li>
+    <li>Home Assistant executes an allowlisted set of authorized automations, on its own appliance, so the house keeps running if the AI machine reboots or fails.</li>
+    <li>The thermostat enforces equipment limits. Home Assistant supervises. The model advises within bounds. Those three roles never merge.</li>
+    <li>Cameras keep recording if the AI server and the internet both go offline.</li>
+    <li>Door unlocking, garage opening, and alarm disarming require explicit authorization. Voice alone is not authentication.</li>
+    <li>Manual switches, keys, and codes keep working. A guest should never need training to turn on a light.</li>
   </ul>
 
   <h3>How a request is handled</h3>
   <figure class="mermaid-diagram">
-    <img class="request-flow" src="request-flow.svg" alt="Mermaid request flow diagram: deterministic commands go straight to Home Assistant, conversational requests go to the local LLM and then through an allowlist check, unlocking or disarming requires explicit authorization, and cameras keep recording independent of the AI server.">
+    <img class="request-flow" src="request-flow.svg" alt="Mermaid request flow diagram: requests at home use a DNS rewrite across the LAN, requests away pass Cloudflare Access, both reach a command gateway with an allowlist and audit log, deterministic commands go straight to Home Assistant, conversational requests go to the local model and an allowlist check, and sensitive actions require step-up authorization.">
     <figcaption>Request handling and authorization, rendered from Mermaid source in <a href="request-flow.mmd">request-flow.mmd</a>.</figcaption>
   </figure>
 </section>
 
 <section>
-  <h2>A packaged offer, not a parts menu</h2>
-  <p>The system only becomes a business when it is repeatable: one standard configuration per tier, one coordinator, one switch family, one camera family, one lock family. Every bespoke install becomes a support liability.</p>
-  <div class="grid">
-    <div class="card">
-      <h3>1. Foundation</h3>
-      <p>Home Assistant controller, Zigbee coordinator, smart switches and dimmers, door and window sensors, motion sensors, and smart locks. Lighting schedules, scenes, and presence-based automation.</p>
-    </div>
-    <div class="card">
-      <h3>2. Private Voice</h3>
-      <p>Voice satellites in the rooms that matter, local wake word, Whisper speech-to-text, and local text-to-speech. Deterministic commands first, local AI for conversational requests.</p>
-    </div>
-    <div class="card">
-      <h3>3. Private Security</h3>
-      <p>PoE cameras, Frigate for local object detection, NAS recording with a defined retention period, and security event summaries. Detection can run on a Coral TPU or integrated GPU; it does not need the AI workstation.</p>
-    </div>
-    <div class="card">
-      <h3>4. Local AI</h3>
-      <p>A preconfigured AI appliance running a local model through Ollama, with Open WebUI as the household chat interface. Sized for the job and swappable as a unit if it fails, rather than a custom gaming workstation in every home.</p>
-    </div>
+  <h2>Remote access: protected Cloudflare routes</h2>
+  <p>Local-first does not have to mean unreachable. It means remote access is a narrow, protected doorway, not a standing cloud dependency. The client owns the domain and the Cloudflare account. The implementer gets delegated, revocable access. A client who changes implementers keeps their house.</p>
+  <table>
+    <tr><th>Hostname</th><th>Reaches</th><th>Who may use it</th></tr>
+    <tr><td><code>ha.home.clientdomain.com</code></td><td>Home Assistant interface</td><td>Household adults, identity login plus MFA</td></tr>
+    <tr><td><code>cmd.home.clientdomain.com</code></td><td>Command gateway API only</td><td>Household phones and approved automations, allowlisted intents only</td></tr>
+    <tr><td><code>support.home.clientdomain.com</code></td><td>Support status and logs</td><td>The implementer, time-boxed per session with client approval</td></tr>
+    <tr><td>Cameras, NAS, model server, admin pages</td><td>Nothing</td><td>Nobody, remotely. No tunnel hostname exists, so there is no route to attack.</td></tr>
+  </table>
+  <ul>
+    <li><strong>Cloudflare Tunnel</strong> runs in the home and dials out. No public IP, no port forwarding, no dynamic DNS.</li>
+    <li><strong>Cloudflare Access</strong> puts identity and MFA in front of every hostname, with separate policies for household, guests, and implementer support.</li>
+    <li><strong>The command gateway re-validates everything:</strong> the Access token, the caller's group, the intent against an allowlist, parameters against a schema, and an idempotency key so a retried request cannot toggle something twice. It holds the Home Assistant token, which is effectively an admin key and never leaves the house.</li>
+    <li><strong>Sensitive intents get step-up rules.</strong> Remote unlock, garage open, alarm disarm, and water shutoff override are disabled or require fresh authentication plus confirmation, with a household notification. Decided with the client in writing.</li>
+    <li><strong>Rate limits and a local audit log</strong> record who sent what, when, and what happened, independent of any cloud log retention.</li>
+  </ul>
+  <div class="callout">
+    <p><strong>Honest limit:</strong> Cloudflare terminates TLS at its edge, so it can see remote command payloads in transit. Keep payloads minimal: intents and summaries, never voice audio, never camera video, never the house profile. Clients who reject that tradeoff get the high-privacy variant, WireGuard or Tailscale in front of the same gateway. The gateway is the stable interface; the doorway is replaceable.</p>
   </div>
 </section>
 
 <section>
-  <h2>Hardware foundation</h2>
+  <h2>Local commands stay on the LAN: DNS rewrites</h2>
+  <p>One hostname works everywhere, and the route depends on where you are. At home, local DNS rewrites answer <code>*.home.clientdomain.com</code> with the address of a reverse proxy on the LAN, so phones, tablets, and the app connect directly across the home network. Cloudflare, the ISP, and the internet are not in the path. Away from home, public DNS sends the same names to Cloudflare Access and the tunnel.</p>
+  <ul>
+    <li>Two local DNS instances, advertised by DHCP for IPv4 and IPv6. Guest network clients do not get the rewrites.</li>
+    <li>The LAN reverse proxy serves a real, publicly trusted wildcard certificate obtained by DNS-01 challenge, so local HTTPS has no browser warnings and nobody is trained to click through them.</li>
+    <li>The app uses one URL at home and away. No internal and external address settings to drift apart.</li>
+    <li>IoT devices are forced to local DNS at the firewall. Devices that break without cloud DNS do not make the approved device list.</li>
+    <li>Known pitfalls are handled in the install checklist: phone Private DNS and private relay features that bypass local DNS, IPv6 advertisements handing out the ISP resolver, and certificate expiry during a long outage.</li>
+  </ul>
+  <p><strong>Acceptance test, in front of the client:</strong> unplug the WAN cable. On home Wi-Fi, the hostname resolves to the LAN address, the interface opens over HTTPS with no warnings, voice works in every voice room, and HVAC, scenes, and camera recording continue. Reconnect, switch the phone to cellular, and the same hostname presents the Cloudflare Access login, with the command recorded in the audit log as remote.</p>
+</section>
+
+<section>
+  <h2>HVAC design</h2>
+  <ul>
+    <li><strong>Thermostats:</strong> local-protocol models with no vendor cloud and no account, one per zone, each keeping its own schedule if the hub is down. Buy the local SKU deliberately; similarly named Wi-Fi models are often the cloud version.</li>
+    <li><strong>Room sensing:</strong> temperature, humidity, and presence in the rooms that matter, so comfort is weighted toward occupied rooms instead of a hallway wall.</li>
+    <li><strong>Supervisory logic:</strong> schedules, away and vacation modes, window-open pause, fan circulation, humidity control, filter reminders, condensate leak detection with AC shutoff, and freeze and overheat alarms.</li>
+    <li><strong>Hard limits in two places:</strong> setpoint bounds in automation, equipment protection in the thermostat, set at commissioning.</li>
+    <li><strong>Model tools:</strong> read zone status, request a bounded setpoint change, start a timed hold, explain what the system is doing. The model cannot change equipment configuration or disable freeze protection.</li>
+    <li><strong>Variants:</strong> mini-split heads get local control modules per head. Radiant, boiler, and baseboard systems get a controls design per home. An HVAC technician commissions wiring, staging, and zoning.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>The packaged offer</h2>
+  <p>The system only becomes a business when it is repeatable: one standard configuration, one lighting family, one sensor family, one lock family, one camera family, one voice satellite. Custom requests are change orders. Every bespoke install becomes a support liability.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Whole-home standard</h3>
+      <p class="price">$28,000 to $38,000 installed</p>
+      <p>The reference home: network and rack, lighting, HVAC control, sensors, locks, garage, water shutoff, 8 voice rooms, local AI brain, 6 cameras, protected remote routes. Hardware is about $15,930 of that; the rest is design, installation, programming, training, and warranty.</p>
+    </div>
+    <div class="card">
+      <h3>Smaller-home variant</h3>
+      <p class="price">About $1,200 less in hardware</p>
+      <p>A smaller AI appliance and fewer endpoints for condos and smaller houses. Same architecture, same gateway, same acceptance tests. The brain is swappable as a unit, so upgrading later does not redesign the house.</p>
+    </div>
+    <div class="card">
+      <h3>Premium options</h3>
+      <p class="price">Priced per home</p>
+      <p>Motorized shades at about $350 per window, architectural lighting keypads beyond the standard lighting family, zone panel and dampers at about $1,200 where needed, whole-home audio, and a larger AI tier for bigger models.</p>
+    </div>
+    <div class="card">
+      <h3>Care plan</h3>
+      <p class="price">$129 to $199 per month</p>
+      <p>Tested updates, backup and certificate monitoring, battery visits, and priority support through the time-boxed support route. The house works without the care plan. The care plan is a human who tests updates before they reach the house, which is the opposite of a cloud subscription.</p>
+    </div>
+  </div>
+  <p class="note">Planning ranges for the reference home, December 2026, not a quote. Electrical work beyond device swaps, HVAC mechanical work, drywall repair, and permits are named lines in a real quote, never surprises.</p>
+</section>
+
+<section>
+  <h2>Hardware bill of materials, summarized</h2>
   <table>
-    <tr><th>Component</th><th>Role</th><th>Planning estimate</th></tr>
-    <tr><td>Home Assistant controller (Green or dedicated mini PC)</td><td>Automation core</td><td>$100 to $150</td></tr>
-    <tr><td>SONOFF Zigbee 3.0 USB Dongle Plus</td><td>Zigbee coordinator</td><td>$20 to $50</td></tr>
-    <tr><td>Local AI appliance</td><td>Local model, Whisper, voice pipeline</td><td>Varies by model size</td></tr>
-    <tr><td>Four 4K PoE cameras</td><td>Local security monitoring</td><td>$400 to $560</td></tr>
-    <tr><td>Four-bay NAS plus drives</td><td>Video and data storage</td><td>$700 to $1,050</td></tr>
-    <tr><td>PoE network switch</td><td>Camera power and networking</td><td>$100 to $200</td></tr>
-    <tr><td>Motion and door/window sensors</td><td>Presence and entry monitoring</td><td>$120 to $220</td></tr>
-    <tr><td>Smart switches and dimmers</td><td>Lighting control</td><td>$160 to $280</td></tr>
-    <tr><td>Smart locks</td><td>Access control</td><td>$250 to $450</td></tr>
-    <tr><td>Cat6 cabling</td><td>Wired backbone</td><td>$100 to $200</td></tr>
-    <tr><td>UPS battery backup</td><td>Graceful ride-through for core gear</td><td>$150 to $300</td></tr>
+    <tr><th>Category</th><th>What is in it</th><th>Hardware</th></tr>
+    <tr><td>Core, network, remote access</td><td>AI appliance with 64 GB unified memory, Home Assistant hub, services and camera-detection mini PC, Zigbee, Thread, and Z-Wave radios, 8 voice satellites, 3 wall tablets, gateway, PoE switch, 3 access points, rack, UPS, cabling, client domain</td><td>$7,480</td></tr>
+    <tr><td>Lighting</td><td>36 dimmers and switches, 12 remotes, bridge, repeater, plates</td><td>$3,280</td></tr>
+    <tr><td>HVAC control</td><td>2 local thermostats, humidity control integration</td><td>$410</td></tr>
+    <tr><td>Sensors, access, safety</td><td>14 contact sensors, 6 presence sensors, 6 motion sensors, 8 temperature and humidity sensors, 6 leak sensors, water shutoff valve, 3 locks, garage controller, PoE doorbell, alarm listener</td><td>$2,660</td></tr>
+    <tr><td>Cameras</td><td>6 PoE cameras, NAS and drives, mounts and cabling</td><td>$2,100</td></tr>
+    <tr><td><strong>Total, reference home</strong></td><td>Shades and zoning extra, as optioned above</td><td><strong>$15,930</strong></td></tr>
   </table>
-  <p class="note">Preliminary planning estimates only, hardware only. Installed pricing is separate: design, labor, programming, training, warranty, and an optional care plan.</p>
 
   <h3>Sizing the AI honestly</h3>
-  <p>Smart-home control itself needs very little compute. A high-end GPU such as an RTX 5090 32GB (about $3,300 on its own) is an advanced option for larger local models and document work, not a requirement for turning off lights. Most homes are better served by a quiet, low-power appliance running a smaller, fast instruct model, with the savings spent on voice satellites, networking, and installation quality. Power draw, heat, and fan noise are part of the design, not afterthoughts.</p>
+  <p>Two numbers decide what a local model can do: memory capacity decides which model fits, and memory bandwidth decides how fast it answers. A 32 GB appliance runs a capable mixture-of-experts model with headroom for speech recognition and synthesis. A 64 GB appliance adds whole-home concurrency and larger dense models. Beyond that, 128 GB machines exist at several times the price and buy capabilities a house rarely uses. Swap is not graceful degradation: if the model does not fit, speed falls off a cliff, so size with headroom and pin the exact model and software versions per install, with a fixed command test set rerun after every update.</p>
+  <p>Context is controlled, not trained in. Rooms, aliases, routines, and preferences live in a versioned house profile the implementer can read, diff, and roll back. Only allowlisted entities are visible to the model at all.</p>
 </section>
 
 <section>
   <h2>Software stack</h2>
   <table>
-    <tr><th>Software</th><th>Function</th><th>Cost</th></tr>
-    <tr><td>Ubuntu Server</td><td>Operating system</td><td>Free</td></tr>
-    <tr><td>Ollama</td><td>Local model hosting</td><td>Free</td></tr>
-    <tr><td>Local LLM (for example a DeepSeek-family or comparable instruct model)</td><td>Reasoning, summaries, conversational fallback</td><td>Free model weights, license dependent</td></tr>
-    <tr><td>Faster-Whisper</td><td>Speech-to-text</td><td>Free</td></tr>
-    <tr><td>Local wake word and text-to-speech</td><td>Voice pipeline</td><td>Free</td></tr>
-    <tr><td>Home Assistant</td><td>Home automation</td><td>Free</td></tr>
-    <tr><td>Frigate</td><td>Local camera intelligence</td><td>Free</td></tr>
-    <tr><td>Open WebUI</td><td>Local AI chat interface</td><td>Free</td></tr>
-    <tr><td>PostgreSQL</td><td>Database, where needed</td><td>Free</td></tr>
+    <tr><th>Software</th><th>Function</th></tr>
+    <tr><td>Home Assistant</td><td>Automation core, deterministic voice, entity allowlist</td></tr>
+    <tr><td>Ollama or llama.cpp</td><td>Local open-weight model hosting, resident in memory</td></tr>
+    <tr><td>Whisper and Piper</td><td>Local speech-to-text and text-to-speech</td></tr>
+    <tr><td>Frigate</td><td>Local camera detection on its own host and accelerator</td></tr>
+    <tr><td>AdGuard Home</td><td>Local DNS and rewrites, two instances</td></tr>
+    <tr><td>Caddy</td><td>LAN reverse proxy with automatic certificates</td></tr>
+    <tr><td>Command gateway</td><td>Allowlisted remote and local commands, audit log</td></tr>
+    <tr><td>Cloudflare Tunnel and Access</td><td>Protected remote doorway, client-owned account</td></tr>
+    <tr><td>ESPHome</td><td>Garage, presence, and specialty local devices</td></tr>
   </table>
-  <p>Workflow tools such as n8n and vector stores such as ChromaDB are optional later additions, not version-one requirements. Every added service is another thing to patch, back up, and support in a client's home. All software and models are downloaded and installed before the system is treated as offline-capable.</p>
-</section>
-
-<section>
-  <h2>Budget framing</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Smart home and security foundation</h3>
-      <p class="price">$1,500 to $2,500</p>
-      <p>Hardware planning range for automation and local security without the AI tier.</p>
-    </div>
-    <div class="card">
-      <h3>Full local AI smart home</h3>
-      <p class="price">$3,000 to $5,000</p>
-      <p>Hardware planning range including a sensibly sized local AI appliance and voice.</p>
-    </div>
-    <div class="card">
-      <h3>Advanced AI infrastructure</h3>
-      <p class="price">$5,000 to $8,000+</p>
-      <p>Larger GPU, more cameras, more storage, more voice rooms.</p>
-    </div>
-  </div>
-  <p>These are hardware planning ranges, not installed quotes. Final cost depends on camera count, lighting circuits, storage retention, GPU selection, wiring conditions, and installation requirements. The sustainable business model pairs the install with an optional care plan: no cloud AI subscription for the client, but paid updates, monitoring, backups, and support from the implementer.</p>
+  <p>Every added service is another thing to patch, back up, and support in a client's home, so the stack stays short. Software and models are downloaded, pinned, and tested before the system is treated as offline-capable. Deliberate update windows with backups first: a permanently offline system becomes an unpatched system.</p>
 </section>
 
 <section>
   <h2>Network and security requirements</h2>
   <ul>
-    <li>Private LAN with static addresses for critical infrastructure and local DNS.</li>
-    <li>Separate network segments for cameras, smart devices, and AI infrastructure where practical.</li>
-    <li>No mandatory cloud accounts for everyday operation.</li>
-    <li>Local model storage, local camera recording, local database and file storage.</li>
-    <li>Firewall rules preventing unnecessary outbound connections.</li>
-    <li>Remote access only through a client-consented, revocable path such as a VPN, with the understanding that a purely offline system cannot send alerts to an owner who is away.</li>
-    <li>Deliberate update windows with backups first. A permanently offline system becomes an unpatched system.</li>
-    <li>Automated configuration backups and a tested restore procedure.</li>
+    <li>Segmented network: trusted, IoT, cameras with no internet route, guest, and management.</li>
+    <li>Static addresses for infrastructure, local DNS with rewrites, firewall rules preventing unnecessary outbound connections.</li>
+    <li>No mandatory cloud accounts for everyday operation. No inbound router ports.</li>
+    <li>Remote access only through the protected routes above, client-consented and revocable, with sensitive actions stepped up or disabled.</li>
+    <li>Automated backups of configuration, house profile, certificates, and gateway state, with a tested restore onto spare hardware.</li>
+    <li>Voice satellites with physical microphone mutes, including in bedrooms, with a printed note on how to use them.</li>
   </ul>
   <div class="callout">
-    <p><strong>Honest boundaries:</strong> this is a private automation and recording system, not a monitored alarm or life-safety system. "Local-first and internet-optional" is the accurate promise. Everyday AI, automation, monitoring, and storage work without an internet connection, and the client is told plainly which features, such as away-from-home alerts, need a network path.</p>
+    <p><strong>Honest boundaries:</strong> this is a private automation and recording system, not a monitored alarm or life-safety system. "Local-first and internet-optional" is the accurate promise. Voice, automation, HVAC, monitoring, and storage work without an internet connection. Remote commands and away alerts need a network path, and the client is told plainly which features those are.</p>
   </div>
 </section>
 
 <section>
-  <h2>How an implementer should start</h2>
+  <h2>Rollout and acceptance</h2>
   <ol>
-    <li><strong>Build it at home or in the showroom first.</strong> Live with it for a month before selling it.</li>
-    <li><strong>Measure the unglamorous things:</strong> voice latency, false wake words, misunderstood commands, reboots, and whether a nontechnical family member can use it without training.</li>
-    <li><strong>Standardize one configuration</strong> and a golden system image, so installs and recovery are repeatable.</li>
-    <li><strong>Sell one pilot install</strong> to a friendly client in exchange for feedback and a case study.</li>
-    <li><strong>Price the support, not just the hardware,</strong> through an optional care plan covering updates, backups, and monitoring.</li>
+    <li><strong>Bench first.</strong> Full stack with one of everything, the command test set, DNS rewrite and tunnel proven, restore from backup proven. Live with it before selling it.</li>
+    <li><strong>Network and rack,</strong> then <strong>lighting and HVAC</strong>, so the house is livable and manually controllable at the end of every day.</li>
+    <li><strong>Sensors, locks, garage, water,</strong> then <strong>voice and model</strong> with entities exposed in stages and aliases tuned with the household present.</li>
+    <li><strong>Cameras,</strong> with retention, privacy zones, and alert rules agreed in writing.</li>
+    <li><strong>Remote routes last,</strong> enabled only after local operation passes its tests.</li>
+    <li><strong>Handoff and 30-day tuning:</strong> printed guide, rack card, account ownership confirmed, support route demonstrated.</li>
   </ol>
+  <ul>
+    <li>WAN unplugged: voice, scenes, schedules, HVAC, locks by code, garage by wall control, camera recording, and local app access over HTTPS all work.</li>
+    <li>AI machine off: deterministic voice and automation continue. Hub off: wall switches, thermostat schedules, locks, and alarms continue.</li>
+    <li>Power pulled and restored: the rack returns to service with no login, keyboard, or monitor.</li>
+    <li>Unauthenticated and revoked users cannot reach the gateway, and the gateway rejects intents outside the allowlist.</li>
+    <li>A household member who did not build it can run the house from the printed guide.</li>
+  </ul>
 </section>
 
 <section>
   <h2>Next phase: site survey and final design</h2>
-  <p>Before purchasing equipment for a specific home, establish:</p>
-  <ul>
-    <li>House square footage and number of floors</li>
-    <li>Number of cameras and required recording retention</li>
-    <li>Number of lighting circuits and switch conditions</li>
-    <li>Number of doors and windows</li>
-    <li>Number of motion sensors</li>
-    <li>Voice-control station locations</li>
-    <li>AI appliance and model-size requirements</li>
-    <li>NAS storage requirements</li>
-    <li>Network topology, wiring paths, and power protection</li>
-  </ul>
-  <p>The next deliverable for a real project is a complete bill of materials with exact hardware models, supplier pricing, installation requirements, and a step-by-step deployment plan.</p>
+  <p>Before quoting a specific home, establish square footage and floors, lighting load count and switch conditions, HVAC zones and equipment type, door and window count, camera positions and retention, voice room list, network topology and wiring paths, rack location and power, and the client's decisions on remote sensitive actions and the Cloudflare versus VPN doorway.</p>
+  <p>The deliverable for a real project is a complete bill of materials with exact models and supplier pricing, a device schedule per room, installation requirements, and the acceptance tests above written into the agreement.</p>
 </section>
 
 <footer>
-  <p>Private Offline AI Smart Home and Security System, a concept page for home automation implementers. Preliminary planning estimates, not a quote. Primary requirement: everyday AI, home automation, security monitoring, and local data storage work without an internet connection, with no mandatory cloud AI subscriptions.</p>
+  <p>Private Offline AI Smart Home, a whole-home concept page for home automation implementers. Preliminary planning estimates, not a quote. Primary requirement: everyday AI, voice, automation, HVAC control, security monitoring, and local storage work without an internet connection and with no mandatory cloud AI subscriptions, while remote commands travel only through protected, revocable routes.</p>
 </footer>
 </div>
 </body>
