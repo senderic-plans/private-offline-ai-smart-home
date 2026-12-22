@@ -329,6 +329,82 @@
 </section>
 
 <section>
+  <h2>Ultra-high-end: estates, mansions, garages, and multiple homes</h2>
+  <p>At the top end the client is not buying gadgets. They are buying a private operating system for properties: main house, guest house, pool house, garage and workshop, barn, gate, staff quarters, a mountain house, a city condo, and the next property after that. The design rule does not change with scale. <strong>Every property runs itself locally. The network only federates identity, commands, alerts, and support.</strong> A mansion must never stop working because a tunnel, a cloud account, or another house is down.</p>
+
+  <h3>How a multi-property estate is built</h3>
+  <ul>
+    <li><strong>Autonomous core per property.</strong> Each home gets its own automation hub, AI brain sized to the property, command gateway, local DNS, network rack, camera recorder, logging collector, and UPS. A second home is a second complete system, not a remote appendage of the first.</li>
+    <li><strong>Buildings as zones, not afterthoughts.</strong> Guest house, pool house, garage, workshop, barn, and gate each get their own network segment, lighting and climate control, cameras, and access rules, linked to the main rack by fiber where distance, lightning, or bandwidth demands it. A guest can control the guest house and nothing else. Staff can open the service gate on schedule and never see the main house cameras.</li>
+    <li><strong>Lighting that scales past consumer caps.</strong> Caseta is right for the reference home. A mansion moves to RadioRA 3, HomeWorks, or KNX with wired keypads, panelized loads, and hundreds of circuits, still integrated locally. The open-architecture tests still apply; the finish level changes.</li>
+    <li><strong>One template, many properties.</strong> Naming, scenes, security policy, dashboards, and update rings are defined once as versioned configuration and deployed per property. The mountain house gets freeze protection and arrival scenes. The condo gets a smaller brain and no gate logic. Same operating model, local differences explicit.</li>
+    <li><strong>Unified arrival and departure.</strong> Leaving the primary home can set it to away, arm access logging, and prepare the destination property, each property executing its own local plan. Cross-property messages are narrow intents such as arriving, away, or freeze risk, never a flat shared network.</li>
+  </ul>
+
+  <h3>Traffic: Cloudflare for commands, Tailscale for administration</h3>
+  <table>
+    <tr><th>Plane</th><th>Route</th><th>Who uses it</th><th>What never crosses it</th></tr>
+    <tr><td>Local control</td><td>LAN only, split-horizon DNS rewrites</td><td>Household, voice rooms, wall panels</td><td>Nothing leaves the property</td></tr>
+    <tr><td>Remote commands</td><td>Cloudflare Tunnel and Access into the per-property command gateway</td><td>Owners, family, house manager, approved guests</td><td>Raw LAN access, camera bulk video, voice audio, house profile, model server</td></tr>
+    <tr><td>Administration and support</td><td>Tailscale, WireGuard encrypted, subnet routers with ACL tags</td><td>Estate manager and integrator, time-boxed</td><td>Household everyday traffic, guest access, IoT devices</td></tr>
+    <tr><td>Property to property</td><td>Narrow signed intents through each property gateway</td><td>The systems themselves</td><td>General network routing between homes</td></tr>
+  </table>
+  <p>Each property runs its own outbound-only Cloudflare Tunnel with its own hostnames, for example <code>cmd.primary.clientdomain.com</code> and <code>cmd.mountain.clientdomain.com</code>. No inbound ports, no public IP exposure, no dynamic DNS. Cloudflare Access checks identity, MFA or passkey, group, and device posture before a request reaches the house, and the local gateway re-validates the caller, the intent allowlist, parameters, and rate limits before anything moves. The honest limit stays on the label: Cloudflare terminates TLS at its edge and can see remote command payloads in transit, so payloads stay minimal.</p>
+  <p>Tailscale is the private administration plane. Subnet routers at each property advertise only the management segments they should, ACL tags separate owner, estate manager, integrator, and break-glass access, and traffic is WireGuard encrypted end to end. It carries support sessions, log replication, backup verification, and configuration deployment. It is deliberately not the household remote control, and it is never a flat network where a compromised guest-house device can browse the main house.</p>
+
+  <h3>Redundancy: assume every link and box fails</h3>
+  <ul>
+    <li><strong>Dual WAN with Starlink.</strong> Fiber or cable primary, Starlink secondary on a full-speed plan, optional 5G tertiary for gate and alarm traffic. The gateway fails over automatically and prioritizes commands, alerts, and access events over bulk camera upload. Starlink standby at about 500 Kbps is a heartbeat, not an estate backup; ultra-high-end clients get the real plan, roughly $55 to $130 per month depending on tier and address.</li>
+    <li><strong>Duplicated small services.</strong> Two tunnel connectors, two local DNS resolvers, two Tailscale subnet routers, RAID storage, and a hot-spare automation hub restored from the same backup the care plan tests.</li>
+    <li><strong>AI fallback.</strong> A smaller resident model or a second brain takes over voice and help-desk duties if the primary is down. Deterministic control, lighting, HVAC safety, locks, and alarms never depend on any model being awake.</li>
+    <li><strong>Power and environment.</strong> UPS for racks and network, generator transfer where the property has one, rack temperature and water sensing, surge and lightning protection on building-to-building runs, and graceful shutdown and restart ordering.</li>
+    <li><strong>Spares on site.</strong> A sealed spares kit per estate: hub, gateway, switch, access point, voice satellite, sensors, lock module, and pre-imaged drives. The fix for a failed box is a swap and restore, not a shipping label.</li>
+  </ul>
+
+  <h3>Security model</h3>
+  <ul>
+    <li><strong>Named people, never shared codes.</strong> Owners, family, house manager, staff, guests, cleaners, and vendors each get their own identity, schedule, and property scope. Departing staff lose access everywhere in one revocation, and the log shows exactly what their credential did while it lived.</li>
+    <li><strong>Step-up for consequential actions.</strong> Unlock, gate open, alarm disarm, water shutoff override, and security policy changes require fresh authentication and notify the household. Some clients disable remote unlock entirely. That choice is recorded in writing per property.</li>
+    <li><strong>Segmentation everywhere.</strong> Trusted, IoT, camera, guest, staff, and management networks are separate. Cameras have no internet route. IoT devices cannot reach the logging server, the NAS, or each other. Management interfaces answer only on the Tailscale plane.</li>
+    <li><strong>Client-owned accounts and keys.</strong> The client owns the domain, Cloudflare account, Tailscale tailnet, and password vault. The integrator gets delegated, revocable, time-boxed access. Firing the integrator must be an afternoon of revocations, not a rebuild.</li>
+    <li><strong>Signed, staged change.</strong> Configuration lives in version control with signed commits. Updates deploy to a canary zone or the guest house first, pass health checks, then roll to the main house and other properties. Every change can roll back.</li>
+    <li><strong>Physical layer.</strong> Locked racks with tamper alerts, camera retention sized to the property, gate and lock audit trails, and printed break-glass procedures that do not depend on any app.</li>
+  </ul>
+
+  <h3>Logging and traceability</h3>
+  <p>Every consequential event should answer four questions: who asked, from where, what exactly was requested, and what the house did. A correlation ID follows a request from voice or phone, through the model tool call and command gateway, to the device acknowledgement.</p>
+  <ul>
+    <li><strong>Cloudflare side.</strong> Access and Tunnel audit logs record authentication decisions, tunnel connections, and route changes. On plans that support it, Logpush streams those records to client-owned storage so retention is the client's choice, not the platform's.</li>
+    <li><strong>Local logging server, client option.</strong> A dedicated log collector per estate, or per property with replication to the primary home over Tailscale, receives structured logs from the gateway, hub, network, cameras, and AI tools. Hash-chained or write-once retention makes quiet editing detectable. Time is synchronized so a gate event, a camera clip, and a command line up on one timeline.</li>
+    <li><strong>Privacy by design.</strong> Logs record intents, identities, and outcomes, not voice audio or camera content. Retention tiers separate security events kept for years from debug noise kept for weeks. The client owns the archive and can hand it to an insurer, an investigator, or a new integrator.</li>
+    <li><strong>Useful, not just stored.</strong> Weekly estate digest, anomaly alerts for impossible travel between properties, repeated failed access, a camera that stopped recording, or a command pattern no household member recognizes.</li>
+  </ul>
+
+  <h3>Self-healing and the AI as local help desk</h3>
+  <p>This is where a resident model earns its rack space. Not as a novelty voice, but as the first line of support that already knows the property.</p>
+  <ul>
+    <li><strong>Deterministic healing first.</strong> Watchdogs restart failed services, WAN and tunnel failover is automatic, DNS and subnet routers are duplicated, devices that fall off the mesh are rejoined or flagged, and backups are restore-tested. No model judgment is involved in keeping the lights on.</li>
+    <li><strong>Model-assisted diagnosis.</strong> When something is wrong, the local model reads the relevant logs, health checks, and recent changes, then explains it in plain language: the pool house is cold because its thermostat lost its sensor at 2:14 AM, the backup heat is holding 55 degrees, and a replacement sensor is in the spares kit. Staff get guided checks. The integrator gets a diagnostics bundle instead of a phone description.</li>
+    <li><strong>Pre-approved runbooks.</strong> The model can execute fixes the client and integrator approved in advance, such as restarting a voice satellite, failing over a tunnel connector, or switching a property to its fallback model, then verify the result and log every step. Anything outside the runbook becomes a ticket with evidence attached.</li>
+    <li><strong>Modification with guardrails.</strong> Owners and house managers can ask for new scenes, schedules, and automations in plain language. The model drafts the change, shows a readable diff, dry-runs it against the current configuration, and deploys only after approval, with version history and one-command rollback. It can adapt seasonal routines, arrival patterns, and energy behavior per property, and it learns preferences only with consent, stored locally.</li>
+    <li><strong>Hard limits.</strong> The model cannot rewrite its own security policy, grant access, change lock or alarm rules, or move HVAC safety bounds without human approval. High complexity is exactly why the guardrails are structural, not prompts.</li>
+  </ul>
+
+  <h3>Low maintenance after setup</h3>
+  <p>Ultra-high-end clients pay to not think about the system. Standardized templates across properties, staged updates with canary zones, continuous health checks, battery and sensor lifecycle tracking, monthly estate reports, quarterly on-site tune-ups, and on-site spares turn maintenance into a managed service instead of a stream of surprises. The estate manager sees one dashboard across properties: what is healthy, what changed, what needs a human, and what the system already fixed itself.</p>
+
+  <h3>Ultra-high-end pricing frame</h3>
+  <table>
+    <tr><th>Scope</th><th>Proposed frame</th><th>Market context</th></tr>
+    <tr><td>Single estate residence</td><td>$75,000 to $175,000</td><td>Dealer-platform luxury residences commonly run $50,000 to $250,000 depending on scope</td></tr>
+    <tr><td>Mansion with guest house, garage, pool, and gate</td><td>$175,000 to $350,000</td><td>Larger estates with outbuildings, backup internet, and custom interfaces commonly reach $350,000 to $750,000 on dealer platforms</td></tr>
+    <tr><td>Multi-home portfolio</td><td>From $250,000, scoped per property</td><td>Multi-structure campus projects on dealer platforms start around $750,000</td></tr>
+    <tr><td>Estate care retainer</td><td>$499 to $1,499 per month per property, or $1,500 to $5,000 across a portfolio</td><td>Annual maintenance on luxury platforms is often quoted at 5 to 10 percent of installed cost</td></tr>
+  </table>
+  <p>The pitch is not cheaper than Crestron at any cost. It is comparable estate capability with local AI, open architecture, client-owned accounts and logs, and no dealer permission required to change a scene in your own house.</p>
+</section>
+
+<section>
   <h2>Software stack</h2>
   <table>
     <tr><th>Software</th><th>Function</th></tr>
